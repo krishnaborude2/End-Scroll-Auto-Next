@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — EndScroll: Auto Next</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --card: #181b24;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #ff4b72;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    header img {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+    }
+    h1 {
+      font-size: 1.75rem;
+      margin: 0;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+    h2 {
+      font-size: 1.15rem;
+      margin: 0 0 10px;
+      color: #fff;
+    }
+    ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+    li { margin-bottom: 6px; }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+    .back {
+      display: inline-block;
+      margin-top: 12px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <img src="assets/icon.png" alt="EndScroll: Auto Next icon" />
+      <div>
+        <h1>Privacy Policy</h1>
+        <div class="meta">EndScroll: Auto Next • Effective Date: December 18, 2026</div>
+      </div>
+    </header>
+
+    <div class="card">
+      <h2>1. 100% Offline &amp; No Data Collection</h2>
+      <p>
+        <strong>EndScroll: Auto Next</strong> is an offline-first, hands-free short-video auto-scroll utility for Android.
+        The App does <strong>not</strong> collect, store, transmit, or share any personal data, usage analytics,
+        device identifiers, or viewing history.
+      </p>
+      <p>
+        All user preferences (scroll mode, fallback timer, swipe speed, popup opacity, and sleep timer) are stored
+        strictly on your device using local Android storage.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>2. AccessibilityService API Usage</h2>
+      <p>The App uses the Android <code>AccessibilityService</code> API strictly for user-initiated functionality:</p>
+      <ul>
+        <li><strong>Hands-Free Swipe Gestures:</strong> Dispatches upward swipe gestures when you activate the controller.</li>
+        <li><strong>Playback Completion Detection:</strong> Observes on-screen video progress bars (<code>SeekBar</code> / <code>ProgressBar</code>) or time indicators in real time solely to detect when a video finishes playing.</li>
+        <li><strong>Optional Auto-Start Trigger:</strong> When enabled by the user, detects when the target app opens to display the floating controller.</li>
+      </ul>
+      <p>
+        The App <strong>never</strong> reads, logs, stores, or transmits screen text, usernames, captions, messages, or passwords.
+        You can pause, stop, or revoke Accessibility permission at any time in Android Settings.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>3. Floating Overlay Permission</h2>
+      <p>
+        The <code>SYSTEM_ALERT_WINDOW</code> permission is used solely to show the compact, icon-only floating controller
+        (<code>Start</code>, <code>Stop</code>, <code>Lock</code>, <code>Hide to Side</code>, <code>Close</code>) on top of other apps so you remain in full control.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>4. Third-Party Services &amp; Contact</h2>
+      <p>
+        The App contains <strong>no</strong> advertisements, <strong>no</strong> analytics SDKs, and <strong>no</strong> remote servers.
+        For support or privacy questions, please open an issue on the
+        <a href="https://github.com/krishnaborude2/End-Scroll-Auto-Next">GitHub repository</a>
+        or reach out via the Google Play Store developer contact email.
+      </p>
+    </div>
+
+    <a class="back" href="index.html">← Back to EndScroll: Auto Next</a>
+  </div>
+</body>
+</html>
