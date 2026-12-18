@@ -6,49 +6,138 @@
   <title>EndScroll: Auto Next — Hands-Free Short Video Scroller</title>
   <style>
     :root {
-      --bg: #0c0e14;
-      --surface: #161923;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
+      --bg: #0b0d13;
+      --surface: #141824;
+      --surface-2: #1a2030;
+      --text: #eef1f7;
+      --muted: #9aa4b8;
       --accent: #ff4b72;
-      --accent2: #7c3aed;
+      --accent-2: #7c3aed;
+      --emerald: #34d399;
       --border: rgba(255, 255, 255, 0.08);
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top right, rgba(255, 75, 114, 0.14), transparent 42%), var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(124, 58, 237, 0.18), transparent 40%),
+        radial-gradient(circle at 85% 12%, rgba(255, 75, 114, 0.16), transparent 38%),
+        var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
     }
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(11, 13, 19, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+    nav {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #fff; }
     .container {
-      max-width: 1020px;
+      max-width: 1080px;
       margin: 0 auto;
       padding: 48px 20px 72px;
     }
     .hero {
+      background: linear-gradient(145deg, rgba(26, 32, 48, 0.92), rgba(20, 24, 36, 0.92));
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 40px 34px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 28px;
-      margin-bottom: 48px;
+      justify-content: space-between;
+      gap: 32px;
+      margin-bottom: 56px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
     }
-    .hero img {
-      width: 96px;
-      height: 96px;
-      border-radius: 22px;
-      box-shadow: 0 16px 40px rgba(255, 75, 114, 0.28);
+    .hero-content {
+      flex: 1 1 480px;
+    }
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 75, 114, 0.12);
+      border: 1px solid rgba(255, 75, 114, 0.28);
+      color: #fda4af;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 14px;
     }
     .hero h1 {
-      font-size: 2.25rem;
-      margin: 0 0 8px;
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #fff 20%, #fda4af 65%, #c4b5fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
     .hero p {
-      margin: 0 0 18px;
+      margin: 0 0 22px;
       color: var(--muted);
-      max-width: 600px;
       font-size: 1.05rem;
+      max-width: 560px;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .badge {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(52, 211, 153, 0.1);
+      color: var(--emerald);
+      border: 1px solid rgba(52, 211, 153, 0.24);
     }
     .actions {
       display: flex;
@@ -56,71 +145,160 @@
       gap: 12px;
     }
     .btn {
-      display: inline-block;
-      padding: 10px 18px;
-      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 12px;
       font-weight: 600;
       text-decoration: none;
       font-size: 0.95rem;
+      transition: transform 0.18s, opacity 0.18s;
     }
+    .btn:hover { transform: translateY(-1px); }
     .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #fff;
+      box-shadow: 0 10px 26px rgba(255, 75, 114, 0.26);
     }
     .btn-secondary {
-      background: var(--surface);
+      background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
     }
-    .section-title {
-      font-size: 1.35rem;
-      margin: 0 0 18px;
+    .hero-visual {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .hero-visual img {
+      width: 132px;
+      height: 132px;
+      border-radius: 30px;
+      box-shadow: 0 20px 48px rgba(255, 75, 114, 0.34);
+    }
+    .version-chip {
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .section-head {
+      margin-bottom: 22px;
+    }
+    .section-head h2 {
+      margin: 0 0 6px;
+      font-size: 1.55rem;
+      letter-spacing: -0.015em;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 16px;
-      margin-bottom: 48px;
+      margin-bottom: 56px;
     }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
+      border-radius: 18px;
+      padding: 22px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .card:hover {
+      border-color: rgba(255, 255, 255, 0.16);
+      transform: translateY(-2px);
+    }
+    .icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, rgba(255, 75, 114, 0.2), rgba(124, 58, 237, 0.2));
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      color: #fda4af;
+      font-weight: 700;
     }
     .card h3 {
       margin: 0 0 8px;
-      font-size: 1.05rem;
+      font-size: 1.06rem;
     }
     .card p {
       margin: 0;
       color: var(--muted);
-      font-size: 0.94rem;
+      font-size: 0.93rem;
     }
-    .screens {
+    .steps {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
-      margin-bottom: 48px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 56px;
     }
-    .screen-card {
+    .step {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      text-align: center;
+      border-radius: 18px;
+      padding: 22px;
     }
-    .screen-card img {
+    .step-num {
+      display: inline-flex;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.88rem;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      margin-bottom: 12px;
+    }
+    .step h3 { margin: 0 0 6px; font-size: 1.04rem; }
+    .step p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .screens {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+      margin-bottom: 56px;
+    }
+    .phone-frame {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 16px;
+      text-align: center;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .phone-frame:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 75, 114, 0.35);
+    }
+    .phone-frame img {
       width: 100%;
       max-width: 260px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
+      border-radius: 16px;
+      border: 2px solid #22283a;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
     }
-    .screen-card span {
-      display: block;
-      margin-top: 10px;
+    .phone-frame .label {
+      margin-top: 12px;
+      font-weight: 600;
+      font-size: 0.96rem;
+    }
+    .phone-frame .sub {
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.85rem;
     }
     footer {
       border-top: 1px solid var(--border);
@@ -136,64 +314,145 @@
       color: var(--accent);
       text-decoration: none;
     }
+    footer a:hover { text-decoration: underline; }
+    @media (max-width: 640px) {
+      .hero { padding: 28px 20px; }
+      .nav-links { gap: 12px; }
+    }
   </style>
 </head>
 <body>
+  <div class="nav-wrap">
+    <nav>
+      <a class="brand" href="#">
+        <img src="assets/icon.png" alt="EndScroll Icon" />
+        <span>EndScroll: Auto Next</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+      </div>
+    </nav>
+  </div>
+
   <div class="container">
     <section class="hero">
-      <img src="assets/icon.png" alt="EndScroll: Auto Next Icon" />
-      <div>
-        <h1>EndScroll: Auto Next</h1>
+      <div class="hero-content">
+        <div class="pill-tag">Android Hands-Free Utility</div>
+        <h1><span class="gradient-text">Watch Full Videos. Scroll Hands-Free.</span></h1>
         <p>
-          Hands-free short-video auto-scroller for Android. Waits for the video to finish playing
-          and automatically swipes to the next one — 100% offline and privacy-first.
+          EndScroll: Auto Next waits until your current short video finishes playing and smoothly swipes
+          to the next one — 100% offline, zero ads, and built for Google Play compliance.
         </p>
+        <div class="badges">
+          <span class="badge">✓ 100% Offline</span>
+          <span class="badge">✓ Zero Notifications</span>
+          <span class="badge">✓ No Ads or Trackers</span>
+        </div>
         <div class="actions">
-          <a class="btn btn-primary" href="privacy-policy.html">Privacy Policy</a>
-          <a class="btn btn-secondary" href="https://github.com/krishnaborude2/End-Scroll-Auto-Next">GitHub Repo</a>
+          <a class="btn btn-primary" href="#screenshots">Explore App UI</a>
+          <a class="btn btn-secondary" href="privacy-policy.html">Read Privacy Policy</a>
+          <a class="btn btn-secondary" href="https://github.com/krishnaborude2/End-Scroll-Auto-Next">GitHub</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="assets/icon.png" alt="EndScroll: Auto Next Icon" />
+        <span class="version-chip">v1.0.1 • Android 7.0+</span>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="section-head">
+        <h2>Key Features</h2>
+        <p>Designed for smooth, reliable hands-free viewing without clutter.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="icon-box">01</div>
+          <h3>Full-Watch End Detection</h3>
+          <p>Waits for playback to reach 100% or loop back to the start before triggering a natural upward swipe.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">02</div>
+          <h3>Hybrid 15s Fallback</h3>
+          <p>When a video player hides its progress bar, Hybrid mode falls back to your custom wait timer (15s default).</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">03</div>
+          <h3>Icon-Only Floating Pill</h3>
+          <p>Minimal transparent overlay with Start/Stop, Lock, Hide-to-Side edge tab, and Close buttons.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">04</div>
+          <h3>Auto-Start on Instagram</h3>
+          <p>Optional toggle that automatically opens the floating pill in side-hidden mode when Instagram launches.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">05</div>
+          <h3>Custom Speed &amp; Opacity</h3>
+          <p>Tune swipe speed (Fast, Natural, Slow), loop count (1x/2x), post-watch delay, sleep timer, and popup opacity.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">06</div>
+          <h3>100% Offline &amp; Private</h3>
+          <p>No internet servers, no analytics, and no text or viewing-history collection. Everything stays on your phone.</p>
         </div>
       </div>
     </section>
 
-    <h2 class="section-title">Key Features</h2>
-    <section class="grid">
-      <div class="card">
-        <h3>Smart Full-Watch Detection</h3>
-        <p>Detects 100% playback completion or loop reset via progress bars and time indicators before swiping.</p>
+    <section id="how-it-works">
+      <div class="section-head">
+        <h2>How It Works</h2>
+        <p>Get started in under 30 seconds.</p>
       </div>
-      <div class="card">
-        <h3>Hybrid 15s Fallback</h3>
-        <p>When a video hides its progress bar, Hybrid mode safely falls back to your custom wait timer (15s default).</p>
-      </div>
-      <div class="card">
-        <h3>Icon-Only Floating Pill</h3>
-        <p>Compact, transparent overlay with Start/Stop, Lock, Hide-to-Side tab, and Close buttons — zero notifications.</p>
-      </div>
-      <div class="card">
-        <h3>100% Offline &amp; Private</h3>
-        <p>No ads, no analytics, no network calls. All preferences stay on your device.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Grant Permissions</h3>
+          <p>Review the Prominent Disclosure and enable Accessibility Service and Floating Overlay.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Choose Your Mode</h3>
+          <p>Pick Hybrid (recommended), Full Watch Only, or Fixed Timer, and customize your popup opacity.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Tap Start &amp; Relax</h3>
+          <p>Open your video feed — EndScroll handles the swipes while you stay in control via the floating pill.</p>
+        </div>
       </div>
     </section>
 
-    <h2 class="section-title">App Screenshots</h2>
-    <section class="screens">
-      <div class="screen-card">
-        <img src="screenshots/home.png" alt="Home Screen" />
-        <span>Home &amp; Circular Start/Stop</span>
+    <section id="screenshots">
+      <div class="section-head">
+        <h2>App Screenshots</h2>
+        <p>Clean Material 3 dark interface locked to portrait orientation.</p>
       </div>
-      <div class="screen-card">
-        <img src="screenshots/settings.png" alt="Settings Screen" />
-        <span>Swipe, Opacity &amp; Auto-Start Settings</span>
-      </div>
-      <div class="screen-card">
-        <img src="screenshots/privacy.png" alt="Privacy Screen" />
-        <span>Privacy &amp; Prominent Disclosure</span>
+      <div class="screens">
+        <div class="phone-frame">
+          <img src="screenshots/home.png" alt="Home Screen" />
+          <div class="label">Home Controller</div>
+          <div class="sub">Circular Start/Stop &amp; Detection Modes</div>
+        </div>
+        <div class="phone-frame">
+          <img src="screenshots/settings.png" alt="Settings Screen" />
+          <div class="label">Playback &amp; Popup Settings</div>
+          <div class="sub">Speed, Opacity, Sleep Timer &amp; Auto-Start</div>
+        </div>
+        <div class="phone-frame">
+          <img src="screenshots/privacy.png" alt="Privacy Screen" />
+          <div class="label">Privacy &amp; Disclosure</div>
+          <div class="sub">Transparent On-Device Permission Info</div>
+        </div>
       </div>
     </section>
 
     <footer>
-      <span>© 2026 EndScroll: Auto Next</span>
-      <span><a href="privacy-policy.html">Privacy Policy</a></span>
+      <span>© 2026 Krishna Borude • EndScroll: Auto Next</span>
+      <span><a href="privacy-policy.html">Privacy Policy</a> • <a href="https://github.com/krishnaborude2/End-Scroll-Auto-Next">GitHub</a></span>
     </footer>
   </div>
 </body>
