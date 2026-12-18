@@ -6,130 +6,319 @@
   <title>Privacy Policy — EndScroll: Auto Next</title>
   <style>
     :root {
-      --bg: #0f1117;
-      --card: #181b24;
-      --text: #e5e7eb;
-      --muted: #9ca3af;
+      --bg: #0b0d13;
+      --surface: #141824;
+      --surface-2: #1a2030;
+      --text: #eef1f7;
+      --muted: #9aa4b8;
       --accent: #ff4b72;
+      --accent-2: #7c3aed;
+      --emerald: #34d399;
       --border: rgba(255, 255, 255, 0.08);
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(124, 58, 237, 0.16), transparent 38%),
+        radial-gradient(circle at 88% 14%, rgba(255, 75, 114, 0.14), transparent 36%),
+        var(--bg);
       color: var(--text);
-      line-height: 1.65;
+      line-height: 1.7;
     }
     .container {
-      max-width: 780px;
+      max-width: 860px;
       margin: 0 auto;
-      padding: 40px 20px 64px;
+      padding: 36px 20px 72px;
     }
-    header {
+    .topbar {
       display: flex;
       align-items: center;
-      gap: 14px;
+      justify-content: space-between;
       margin-bottom: 28px;
     }
-    header img {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: border-color 0.2s, color 0.2s;
     }
-    h1 {
-      font-size: 1.75rem;
-      margin: 0;
+    .back-link:hover {
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+    .hero-card {
+      background: linear-gradient(145deg, rgba(26, 32, 48, 0.95), rgba(20, 24, 36, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    .hero-top img {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      box-shadow: 0 10px 26px rgba(255, 75, 114, 0.28);
+    }
+    .hero-top h1 {
+      margin: 0 0 4px;
+      font-size: 1.9rem;
+      letter-spacing: -0.02em;
     }
     .meta {
       color: var(--muted);
       font-size: 0.92rem;
     }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: rgba(52, 211, 153, 0.1);
+      color: var(--emerald);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+    }
     .card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      margin-bottom: 18px;
+      border-radius: 18px;
+      padding: 24px 26px;
+      margin-bottom: 16px;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
     h2 {
+      margin: 0;
       font-size: 1.15rem;
-      margin: 0 0 10px;
       color: #fff;
     }
+    h3 {
+      margin: 16px 0 6px;
+      font-size: 1rem;
+      color: #e2e8f0;
+    }
+    p {
+      margin: 0 0 10px;
+      color: #d1d7e4;
+      font-size: 0.96rem;
+    }
+    p:last-child { margin-bottom: 0; }
     ul {
-      margin: 8px 0 0;
+      margin: 8px 0 12px;
       padding-left: 20px;
+      color: #d1d7e4;
+      font-size: 0.95rem;
     }
     li { margin-bottom: 6px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86em;
+      background: var(--surface-2);
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      color: #f9a8d4;
+    }
+    .highlight-box {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(255, 75, 114, 0.08);
+      border-left: 3px solid var(--accent);
+      font-size: 0.93rem;
+      color: #f3f4f6;
+    }
     a {
       color: var(--accent);
       text-decoration: none;
     }
     a:hover { text-decoration: underline; }
-    .back {
-      display: inline-block;
-      margin-top: 12px;
-      font-weight: 600;
+    footer {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.88rem;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <header>
-      <img src="assets/icon.png" alt="EndScroll: Auto Next icon" />
-      <div>
-        <h1>Privacy Policy</h1>
-        <div class="meta">EndScroll: Auto Next • Effective Date: December 18, 2026</div>
+    <div class="topbar">
+      <a class="back-link" href="index.html">← Back to EndScroll</a>
+      <span class="meta">Version 1.0.1</span>
+    </div>
+
+    <section class="hero-card">
+      <div class="hero-top">
+        <img src="assets/icon.png" alt="EndScroll: Auto Next Icon" />
+        <div>
+          <h1>Privacy Policy</h1>
+          <div class="meta">
+            <strong>EndScroll: Auto Next</strong> • Developer: Krishna Borude • Effective: December 18, 2026
+          </div>
+        </div>
       </div>
-    </header>
+      <div class="badges">
+        <span class="badge">✓ 100% Offline</span>
+        <span class="badge">✓ Zero Data Collection</span>
+        <span class="badge">✓ No Ads or Trackers</span>
+        <span class="badge">✓ On-Device Only</span>
+      </div>
+    </section>
 
-    <div class="card">
-      <h2>1. 100% Offline &amp; No Data Collection</h2>
+    <section class="card">
+      <div class="card-header">
+        <span class="num">1</span>
+        <h2>Overview &amp; Developer Commitment</h2>
+      </div>
       <p>
-        <strong>EndScroll: Auto Next</strong> is an offline-first, hands-free short-video auto-scroll utility for Android.
-        The App does <strong>not</strong> collect, store, transmit, or share any personal data, usage analytics,
-        device identifiers, or viewing history.
+        <strong>EndScroll: Auto Next</strong> ("the App", package <code>io.github.krishnaborude2.end_scroll</code>) is an
+        offline-first, hands-free short-video auto-scrolling utility for Android developed by <strong>Krishna Borude</strong>.
+        The App is engineered so that <strong>all processing happens locally on your device</strong> and no personal data
+        ever leaves your phone.
       </p>
-      <p>
-        All user preferences (scroll mode, fallback timer, swipe speed, popup opacity, and sleep timer) are stored
-        strictly on your device using local Android storage.
-      </p>
-    </div>
+    </section>
 
-    <div class="card">
-      <h2>2. AccessibilityService API Usage</h2>
-      <p>The App uses the Android <code>AccessibilityService</code> API strictly for user-initiated functionality:</p>
+    <section class="card">
+      <div class="card-header">
+        <span class="num">2</span>
+        <h2>Information We Do Not Collect</h2>
+      </div>
+      <p>The App does <strong>not</strong> collect, store, log, transmit, or sell any of the following:</p>
       <ul>
-        <li><strong>Hands-Free Swipe Gestures:</strong> Dispatches upward swipe gestures when you activate the controller.</li>
-        <li><strong>Playback Completion Detection:</strong> Observes on-screen video progress bars (<code>SeekBar</code> / <code>ProgressBar</code>) or time indicators in real time solely to detect when a video finishes playing.</li>
-        <li><strong>Optional Auto-Start Trigger:</strong> When enabled by the user, detects when the target app opens to display the floating controller.</li>
+        <li>Personal identifiers (name, email address, phone number, or account credentials)</li>
+        <li>Screen text, video captions, comments, usernames, messages, or passwords</li>
+        <li>Viewing history, watch logs, or behavioral analytics</li>
+        <li>Device identifiers, advertising IDs, IP addresses, or location data</li>
       </ul>
-      <p>
-        The App <strong>never</strong> reads, logs, stores, or transmits screen text, usernames, captions, messages, or passwords.
-        You can pause, stop, or revoke Accessibility permission at any time in Android Settings.
-      </p>
-    </div>
+    </section>
 
-    <div class="card">
-      <h2>3. Floating Overlay Permission</h2>
+    <section class="card">
+      <div class="card-header">
+        <span class="num">3</span>
+        <h2>Local Device Storage</h2>
+      </div>
       <p>
-        The <code>SYSTEM_ALERT_WINDOW</code> permission is used solely to show the compact, icon-only floating controller
-        (<code>Start</code>, <code>Stop</code>, <code>Lock</code>, <code>Hide to Side</code>, <code>Close</code>) on top of other apps so you remain in full control.
+        Your preferences—including scroll detection mode (<code>Hybrid</code>, <code>Full Watch Only</code>, or
+        <code>Fixed Timer</code>), fallback/interval seconds, swipe speed, loop count, post-watch delay, popup
+        background opacity, sleep timer, and the optional <strong>Auto-Start on Instagram</strong> toggle—are stored
+        solely on your device using Android <code>SharedPreferences</code>. Clearing app data or uninstalling the App
+        permanently deletes these preferences.
       </p>
-    </div>
+    </section>
 
-    <div class="card">
-      <h2>4. Third-Party Services &amp; Contact</h2>
+    <section class="card">
+      <div class="card-header">
+        <span class="num">4</span>
+        <h2>Android Permissions &amp; Why They Are Used</h2>
+
+      </div>
+      <h3>AccessibilityService API (<code>BIND_ACCESSIBILITY_SERVICE</code>)</h3>
       <p>
-        The App contains <strong>no</strong> advertisements, <strong>no</strong> analytics SDKs, and <strong>no</strong> remote servers.
-        For support or privacy questions, please open an issue on the
-        <a href="https://github.com/krishnaborude2/End-Scroll-Auto-Next">GitHub repository</a>
-        or reach out via the Google Play Store developer contact email.
+        In compliance with Google Play policy, <code>android:isAccessibilityTool</code> is set to <code>false</code>,
+        and the App displays an explicit in-app <strong>Prominent Disclosure</strong> before directing you to Android
+        Accessibility Settings. This API is used strictly for:
       </p>
-    </div>
+      <ul>
+        <li><strong>Hands-Free Swipe Gestures:</strong> Dispatching upward swipe gestures when you turn on the floating controller.</li>
+        <li><strong>Playback Completion Detection:</strong> Observing on-screen <code>SeekBar</code> / <code>ProgressBar</code> progress values or time-pair indicators (such as <code>0:14 / 0:15</code>) strictly in volatile memory to detect when a video finishes playing.</li>
+        <li><strong>Optional Auto-Start Trigger:</strong> When enabled by you, checking the foreground app package name (<code>com.instagram.android</code>) solely to show or hide the floating controller automatically.</li>
+      </ul>
+      <div class="highlight-box">
+        The App <strong>never</strong> reads, logs, saves, or transmits screen text, captions, usernames, or private messages.
+        You can pause, stop, or revoke Accessibility permission anytime in Android Settings.
+      </div>
 
-    <a class="back" href="index.html">← Back to EndScroll: Auto Next</a>
+      <h3>Floating Overlay (<code>SYSTEM_ALERT_WINDOW</code>)</h3>
+      <p>
+        Used exclusively to display the compact, icon-only floating controller (<code>Start</code>, <code>Stop</code>,
+        <code>Lock</code>, <code>Hide to Side</code>, <code>Close</code>) on top of other apps so you remain in full control.
+      </p>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <span class="num">5</span>
+        <h2>Third-Party Services &amp; Children's Privacy</h2>
+      </div>
+      <p>
+        The App contains <strong>no advertisements</strong>, <strong>no analytics SDKs</strong>, and <strong>no remote servers</strong>.
+        Third-party video apps you view while using EndScroll are governed by their own respective privacy policies.
+      </p>
+      <p>
+        Because the App operates offline and collects no personal data from anyone, it does not knowingly collect
+        information from children under 13 (or the applicable age in your region).
+      </p>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <span class="num">6</span>
+        <h2>Policy Updates &amp; Developer Contact</h2>
+      </div>
+      <p>
+        Any updates to this Privacy Policy will be posted on this page with an updated effective date.
+        For questions, feedback, or privacy inquiries, please contact the developer:
+      </p>
+      <ul>
+        <li><strong>Developer:</strong> Krishna Borude</li>
+        <li><strong>GitHub Support:</strong> <a href="https://github.com/krishnaborude2/End-Scroll-Auto-Next/issues">github.com/krishnaborude2/End-Scroll-Auto-Next/issues</a></li>
+        <li><strong>Google Play Console:</strong> Developer email listed on the EndScroll: Auto Next Play Store page</li>
+      </ul>
+    </section>
+
+    <footer>
+      <span>© 2026 Krishna Borude • EndScroll: Auto Next</span>
+      <span><a href="index.html">App Showcase</a></span>
+    </footer>
   </div>
 </body>
 </html>
